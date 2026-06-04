@@ -39,17 +39,20 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void seedUsers() {
-        String adminEmail = "admin@gfdelights.local";
-        if (!userRepository.existsByEmail(adminEmail)) {
-            User admin = new User();
-            admin.setName("Administrator");
-            admin.setEmail(adminEmail);
-            admin.setPassword(passwordEncoder.encode("admin123"));
-            admin.setRole("ROLE_ADMIN");
-            userRepository.save(admin);
-            log.info("Created default admin '{}'/password 'admin123'", adminEmail);
-        } else {
-            log.info("Admin '{}' already exists", adminEmail);
+        String[] adminEmails = {"admin@gfdelights.local", "admin@email.com"};
+
+        for (String adminEmail : adminEmails) {
+            if (!userRepository.existsByEmail(adminEmail)) {
+                User admin = new User();
+                admin.setName("Administrator");
+                admin.setEmail(adminEmail);
+                admin.setPassword(passwordEncoder.encode("admin123"));
+                admin.setRole("ROLE_ADMIN");
+                userRepository.save(admin);
+                log.info("Created default admin '{}'/password 'admin123'", adminEmail);
+            } else {
+                log.info("Admin '{}' already exists", adminEmail);
+            }
         }
     }
 

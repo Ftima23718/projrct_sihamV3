@@ -9,8 +9,8 @@ import { useRole } from "@/hooks/useAuth";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "Mon compte — GF Delights" },
-      { name: "description", content: "Suivez vos commandes, favoris et adresses GF Delights." },
+      { title: "Mon compte — Santiveri" },
+      { name: "description", content: "Suivez vos commandes, favoris et adresses Santiveri." },
     ],
   }),
   component: AccountPage,

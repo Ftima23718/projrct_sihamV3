@@ -16,9 +16,9 @@ export const Route = createFileRoute("/products/$di")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.name} — GF Delights` },
+          { title: `${loaderData.name} — Santiveri` },
           { name: "description", content: loaderData.shortDescription },
-          { property: "og:title", content: `${loaderData.name} — GF Delights` },
+          { property: "og:title", content: `${loaderData.name} — Santiveri` },
           { property: "og:description", content: loaderData.shortDescription },
           { property: "og:image", content: loaderData.image },
         ]

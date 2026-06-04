@@ -4,7 +4,7 @@ import { LayoutDashboard, Package, ShoppingCart, Tags, ArrowLeft } from "lucide-
 import { useRole } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin — GF Delights" }] }),
+  head: () => ({ meta: [{ title: "Admin — Santiveri" }] }),
   component: AdminLayout,
 });
 
@@ -41,7 +41,7 @@ function AdminLayout() {
     <div className="flex min-h-screen bg-sidebar text-sidebar-foreground">
       <aside className="hidden w-64 shrink-0 flex-col border-r border-sidebar-border p-6 md:flex">
         <Link to="/" className="flex items-baseline gap-2">
-          <span className="font-display text-2xl text-sidebar-foreground">GF Delights</span>
+          <span className="font-display text-2xl text-sidebar-foreground">Santiveri</span>
         </Link>
         <div className="mt-1 text-[10px] uppercase tracking-[0.3em] text-gold">Console admin</div>
 

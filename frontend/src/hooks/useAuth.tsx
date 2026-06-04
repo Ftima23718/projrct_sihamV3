@@ -1,41 +1,47 @@
 import { useEffect, useState } from "react";
-import type { AppRole as SupabaseAppRole, Session, User } from "@supabase/supabase-js";
-import { hasSupabaseConfig, supabase } from "@/integrations/supabase/client";
+import { clearAuth, getStoredUser, getToken } from "@/lib/api";
 
 export type AppRole = "admin" | "customer";
 
+type LocalSession = {
+  access_token: string;
+  user: {
+    id?: string;
+    email?: string;
+    user_metadata?: { full_name?: string };
+  };
+};
+
 export function useAuth() {
-  const [session, setSession] = useState<Session | null>(null);
+  const [session, setSession] = useState<LocalSession | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let active = true;
+    const syncSession = () => {
+      const token = getToken();
+      const storedUser = getStoredUser();
 
-    if (!hasSupabaseConfig || !supabase) {
-      setSession(null);
-      setLoading(false);
-      return;
-    }
-
-    supabase.auth.getSession().then(({ data, error }) => {
-      if (!active) return;
-      if (error) {
-        console.error("Supabase getSession error:", error);
+      if (!token || !storedUser) {
+        setSession(null);
+        setLoading(false);
+        return;
       }
-      setSession(data.session);
-      setLoading(false);
-    });
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!active) return;
-      setSession(session);
+      setSession({
+        access_token: token,
+        user: {
+          id: storedUser.id,
+          email: storedUser.email,
+          user_metadata: { full_name: storedUser.fullName },
+        },
+      });
       setLoading(false);
-    });
-
-    return () => {
-      active = false;
-      listener.subscription.unsubscribe();
     };
+
+    syncSession();
+    window.addEventListener("auth-change", syncSession);
+
+    return () => window.removeEventListener("auth-change", syncSession);
   }, []);
 
   return {
@@ -51,44 +57,17 @@ export function useRole() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let cancelled = false;
+    if (authLoading) return;
 
-    if (authLoading) {
-      return;
-    }
-
-    if (!hasSupabaseConfig || !supabase) {
+    const storedUser = getStoredUser();
+    if (!storedUser || !user) {
       setRole(null);
       setLoading(false);
       return;
     }
 
-    if (!user) {
-      setRole(null);
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
-    supabase
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", user.id)
-      .then(({ data, error }) => {
-        if (cancelled) return;
-        if (error) {
-          console.error("Supabase user_roles fetch error:", error);
-          setRole("customer");
-        } else {
-          const roles = (data ?? []).map((r) => (r as { role: string }).role as AppRole);
-          setRole(roles.includes("admin") ? "admin" : roles[0] ?? "customer");
-        }
-        setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
+    setRole(storedUser.role ?? "customer");
+    setLoading(false);
   }, [authLoading, user]);
 
   return {
@@ -98,26 +77,10 @@ export function useRole() {
   };
 }
 
-export async function fetchUserRole(userId: string): Promise<AppRole> {
-  if (!hasSupabaseConfig || !supabase) {
-    return "customer";
-  }
-
-  const { data, error } = await supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", userId);
-
-  if (error) {
-    console.error("Supabase fetchUserRole error:", error);
-    return "customer";
-  }
-
-  const roles = (data ?? []).map((r) => (r as { role: string }).role as AppRole);
-  return roles.includes("admin") ? "admin" : roles[0] ?? "customer";
+export async function fetchUserRole(_userId: string): Promise<AppRole> {
+  return getStoredUser()?.role ?? "customer";
 }
 
 export async function signOut() {
-  if (!hasSupabaseConfig || !supabase) return;
-  await supabase.auth.signOut();
+  clearAuth();
 }

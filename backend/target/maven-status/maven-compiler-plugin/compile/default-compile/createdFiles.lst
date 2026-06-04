@@ -16,6 +16,7 @@ com\gfdelights\entity\Category$CategoryBuilder.class
 com\gfdelights\config\SecurityConfig.class
 com\gfdelights\service\OrderService.class
 com\gfdelights\config\WebConfig.class
+com\gfdelights\config\DataInitializer.class
 com\gfdelights\controller\OrderController.class
 com\gfdelights\entity\OrderItem$OrderItemBuilder.class
 com\gfdelights\entity\Product.class

@@ -6,9 +6,9 @@ import { Leaf, Wheat, HandHeart, Sparkles } from "lucide-react";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "À propos — GF Delights" },
-      { name: "description", content: "Découvrez l'histoire de GF Delights, épicerie premium dédiée aux produits sans gluten d'exception." },
-      { property: "og:title", content: "À propos — GF Delights" },
+      { title: "À propos — Santiveri" },
+      { name: "description", content: "Découvrez l'histoire de Santiveri, épicerie premium dédiée aux produits sans gluten d'exception." },
+      { property: "og:title", content: "À propos — Santiveri" },
       { property: "og:description", content: "Notre mission : rendre le sans gluten exceptionnel, sans compromis sur le goût." },
     ],
   }),
@@ -33,7 +33,7 @@ function AboutPage() {
             Le sans gluten,<br />comme une fête.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            GF Delights est née d'une frustration : trop de produits sans gluten se contentent
+            Santiveri est née d'une frustration : trop de produits sans gluten se contentent
             d'être <em>acceptables</em>. Nous voulions les rendre <em>désirables</em>. Depuis 2022,
             nous parcourons la France et l'Italie pour réunir les meilleurs artisans qui élèvent
             la cuisine sans gluten au rang d'art.

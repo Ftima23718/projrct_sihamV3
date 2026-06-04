@@ -1,6 +1,7 @@
 export type AppRole = "admin" | "customer";
 
 export type AuthUser = {
+  id?: string;
   token: string;
   email: string;
   fullName: string;
@@ -10,7 +11,7 @@ export type AuthUser = {
 const AUTH_TOKEN_KEY = "token";
 const AUTH_USER_KEY = "user";
 
-export const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8083/api";
+export const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8081/api";
 
 function isBrowser() {
   return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
@@ -55,6 +56,12 @@ export function clearAuth() {
 function redirectToLogin() {
   if (!isBrowser()) return;
   window.location.href = "/login";
+}
+
+export function normalizeRole(role?: string): AppRole {
+  const normalized = (role ?? "").toUpperCase();
+  if (normalized.includes("ADMIN")) return "admin";
+  return "customer";
 }
 
 export type ApiRequestOptions = {

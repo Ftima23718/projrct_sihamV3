@@ -20,7 +20,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link to="/" className="flex items-baseline gap-2">
-          <span className="font-display text-2xl leading-none">GF Delights</span>
+          <span className="font-display text-2xl leading-none">Santiveri</span>
           <span className="hidden text-[10px] uppercase tracking-[0.25em] text-muted-foreground sm:inline">
             Gluten-Free Market
           </span>

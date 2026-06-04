@@ -8,8 +8,8 @@ import { Check, CreditCard, Truck, UserRound } from "lucide-react";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Paiement — GF Delights" },
-      { name: "description", content: "Finalisez votre commande GF Delights en toute sécurité." },
+      { title: "Paiement — Santiveri" },
+      { name: "description", content: "Finalisez votre commande Santiveri en toute sécurité." },
     ],
   }),
   component: CheckoutPage,

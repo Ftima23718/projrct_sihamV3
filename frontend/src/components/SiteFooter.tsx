@@ -5,7 +5,7 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-border/60 bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
-          <div className="font-display text-3xl">GF Delights</div>
+          <div className="font-display text-3xl">Santiveri</div>
           <p className="mt-3 max-w-sm text-sm text-primary-foreground/70">
             Une épicerie premium dédiée aux produits sans gluten — sélectionnés
             avec soin, livrés avec attention.
@@ -31,7 +31,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-primary-foreground/10">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 text-xs text-primary-foreground/60">
-          <span>© {new Date().getFullYear()} GF Delights. Tous droits réservés.</span>
+          <span>© {new Date().getFullYear()} Santiveri. Tous droits réservés.</span>
           <span>Conçu en France · Sans gluten, jamais sans goût.</span>
         </div>
       </div>

@@ -9,13 +9,13 @@ import { ArrowRight, Leaf, Wheat, Truck } from "lucide-react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "GF Delights — L'épicerie sans gluten d'exception" },
+      { title: "Santiveri — L'épicerie sans gluten d'exception" },
       {
         name: "description",
         content:
-          "Découvrez GF Delights, l'épicerie premium dédiée aux produits sans gluten. Boulangerie artisanale, biscuits, pâtes, farines et chocolats sélectionnés avec soin.",
+          "Découvrez Santiveri, l'épicerie premium dédiée aux produits sans gluten. Boulangerie artisanale, biscuits, pâtes, farines et chocolats sélectionnés avec soin.",
       },
-      { property: "og:title", content: "GF Delights — L'épicerie sans gluten d'exception" },
+      { property: "og:title", content: "Santiveri — L'épicerie sans gluten d'exception" },
       { property: "og:description", content: "Une sélection rare de produits sans gluten, livrés chez vous." },
     ],
   }),
@@ -42,7 +42,7 @@ function Home() {
               <em className="text-secondary">jamais</em> sans goût.
             </h1>
             <p className="mt-6 max-w-md text-base text-muted-foreground">
-              GF Delights réunit boulangers, chocolatiers et producteurs
+              Santiveri réunit boulangers, chocolatiers et producteurs
               passionnés autour d'une promesse simple : une cuisine sans gluten
               digne des plus belles tables.
             </p>
@@ -178,7 +178,7 @@ function Home() {
             rare ou un levain patient peuvent transformer un régime en art de vivre.
           </p>
           <div className="mt-8 text-sm uppercase tracking-[0.3em] text-primary-foreground/60">
-            — L'équipe GF Delights
+            — L'équipe Santiveri
           </div>
         </div>
       </section>

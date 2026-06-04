@@ -7,9 +7,9 @@ import { Mail, Phone, MapPin, Send } from "lucide-react";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — GF Delights" },
-      { name: "description", content: "Une question, un partenariat ? L'équipe GF Delights vous répond sous 24h." },
-      { property: "og:title", content: "Contact — GF Delights" },
+      { title: "Contact — Santiveri" },
+      { name: "description", content: "Une question, un partenariat ? L'équipe Santiveri vous répond sous 24h." },
+      { property: "og:title", content: "Contact — Santiveri" },
       { property: "og:description", content: "Écrivez-nous, nous répondons toujours." },
     ],
   }),
@@ -28,7 +28,7 @@ function ContactPage() {
           <h1 className="mt-3 font-display text-5xl text-primary md:text-7xl">Restons en contact.</h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
             Question sur une recette, allergie spécifique, partenariat avec un chef ?
-            L'équipe GF Delights vous répond sous 24 heures ouvrées.
+            L'équipe Santiveri vous répond sous 24 heures ouvrées.
           </p>
 
           <div className="mt-14 grid gap-12 md:grid-cols-[1fr,1.4fr]">

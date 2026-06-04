@@ -5,7 +5,7 @@ import { cart, useCart } from "@/lib/cart-store";
 import { Minus, Plus, X } from "lucide-react";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: [{ title: "Panier — GF Delights" }] }),
+  head: () => ({ meta: [{ title: "Panier — Santiveri" }] }),
   component: CartPage,
 });
 

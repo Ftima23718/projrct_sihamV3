@@ -15,7 +15,7 @@ export const Route = createFileRoute("/products")({
   }),
   head: () => ({
     meta: [
-      { title: "Boutique sans gluten — GF Delights" },
+      { title: "Boutique sans gluten — Santiveri" },
       {
         name: "description",
         content: "Parcourez notre sélection complète de produits sans gluten : pain, biscuits, pâtes, farines et chocolat.",

@@ -3,19 +3,18 @@ import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { toast } from "sonner";
-import { hasSupabaseConfig } from "@/integrations/supabase/client";
-import { useAuth, fetchUserRole } from "@/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { apiFetch, getStoredUser, normalizeRole, setAuth } from "@/lib/api";
 
 export const Route = createFileRoute("/login")({
   validateSearch: (s: Record<string, unknown>) => ({ redirect: (s.redirect as string) || "" }),
-  head: () => ({ meta: [{ title: "Connexion — GF Delights" }] }),
+  head: () => ({ meta: [{ title: "Connexion — Santiveri" }] }),
   component: LoginPage,
 });
 
-async function redirectByRole(userId: string, navigate: ReturnType<typeof useNavigate>, fallback?: string) {
-  const role = await fetchUserRole(userId);
-  const target = fallback && fallback !== "/login" ? fallback : role === "admin" ? "/admin" : "/account";
+async function redirectByRole(role: string, navigate: ReturnType<typeof useNavigate>, fallback?: string) {
+  const normalizedRole = normalizeRole(role);
+  const target = fallback && fallback !== "/login" ? fallback : normalizedRole === "admin" ? "/admin" : "/account";
   navigate({ to: target, replace: true });
 }
 
@@ -28,8 +27,9 @@ function LoginPage() {
   const { redirect: redirectTo } = Route.useSearch();
 
   useEffect(() => {
-    if (!authLoading && user) {
-      redirectByRole(user.id, navigate, redirectTo);
+    const storedUser = getStoredUser();
+    if (!authLoading && user && storedUser) {
+      redirectByRole(storedUser.role, navigate, redirectTo);
     }
   }, [user, authLoading, navigate, redirectTo]);
 
@@ -53,13 +53,6 @@ function LoginPage() {
     e.preventDefault();
     setFormError(null);
 
-    if (!hasSupabaseConfig) {
-      const message = "Configuration Supabase manquante. Complète frontend/.env avec VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY.";
-      setFormError(message);
-      toast.error(message);
-      return;
-    }
-
     const formData = new FormData(e.currentTarget);
     const email = (formData.get("email") as string) ?? "";
     const password = (formData.get("password") as string) ?? "";
@@ -75,29 +68,26 @@ function LoginPage() {
     setLoading(true);
 
     try {
-      if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: fullName,
-            },
-          },
-        });
-        if (error) throw error;
-        toast.success("Compte créé. Bienvenue !");
-        if (data.user) {
-          await redirectByRole(data.user.id, navigate, redirectTo);
-        }
-      } else {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        toast.success("Bon retour parmi nous.");
-        if (data.user) {
-          await redirectByRole(data.user.id, navigate, redirectTo);
-        }
-      }
+      const endpoint = mode === "signup" ? "/auth/register" : "/auth/login";
+      const payload = mode === "signup" ? { name: fullName, email, password } : { email, password };
+
+      const data = await apiFetch(endpoint, {
+        method: "POST",
+        body: payload,
+        auth: false,
+      });
+
+      const role = normalizeRole(data.role);
+      setAuth({
+        id: data.id,
+        token: data.token,
+        fullName: data.name ?? fullName,
+        email: data.email ?? email,
+        role,
+      });
+
+      toast.success(mode === "signup" ? "Compte créé. Bienvenue !" : "Bon retour parmi nous.");
+      await redirectByRole(data.role, navigate, redirectTo);
     } catch (err) {
       const message = err instanceof Error ? err.message : "Une erreur est survenue.";
       setFormError(message);
